@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vefa Poyraz Anadolu Lisesi | Yapay Zeka Anketi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="icon" type="image/png" href="Adsız tasarım.png">
+    <style>
+        /* TEMEL AYARLAR VE RENKLER */
+        :root {
+            --primary-red: #C8102E; 
+            --dark-red: #8B0000;
+            --light-bg: #f4f6f9;
+            --white: #ffffff;
+            --text-dark: #2c3e50;
+            --text-gray: #6c757d;
+            --border-color: #e0e6ed;
+            --accent-color: #e74c3c;
+        }
+
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+            font-family: 'Poppins', sans-serif; 
+        }
+        
+        body { 
+            background-color: var(--light-bg); 
+            color: var(--text-dark); 
+            line-height: 1.6; 
+        }
+
+        /* KARŞILAMA EKRANI (HERO SECTION) */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(200, 16, 46, 0.95) 0%, rgba(139, 0, 0, 0.95) 100%), url('https://www.transparenttextures.com/patterns/cubes.png');
+            color: var(--white);
+            padding: 20px;
+            position: relative;
+        }
+
+        .hero img {
+            width: 140px;
+            height: auto;
+            margin-bottom: 25px;
+            filter: drop-shadow(0px 8px 12px rgba(0,0,0,0.4));
+            transition: transform 0.3s ease;
+        }
+        
+        .hero img:hover {
+            transform: scale(1.05);
+        }
+
+        .hero h1 { 
+            font-size: 2.5rem; 
+            margin-bottom: 10px; 
+            font-weight: 700; 
+            letter-spacing: 1px;
+        }
+        
+        .hero p.subtitle { 
+            font-size: 1.2rem; 
+            margin-bottom: 30px; 
+            font-weight: 300;
+            opacity: 0.9; 
+        }
+        
+        .info-box {
+            background-color: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 20px 30px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            max-width: 600px;
+            font-size: 0.95rem;
+            margin-bottom: 60px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        /* AŞAĞI KAYDIR ANİMASYONU */
+        .scroll-down {
+            position: absolute;
+            bottom: 40px;
+            color: var(--white);
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: bounce 2s infinite;
+            transition: color 0.3s;
+        }
+        .scroll-down:hover { color: #ffd7d7; }
+        .scroll-down span { font-size: 2rem; margin-top: 5px; }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-15px); }
+            60% { transform: translateY(-7px); }
+        }
+
+        /* ANKET FORMU KISMI */
+        .survey-container {
+            max-width: 800px;
+            margin: -40px auto 50px auto; /* Yukarıya hafif taşma efekti */
+            padding: 0 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .question-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+            border-left: 6px solid var(--primary-red);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .question-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+        }
+
+        .question-title {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+        }
+
+        /* FORM ELEMANLARI */
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            margin-bottom: 12px;
+            background: var(--light-bg);
+            border: 2px solid transparent;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: 500;
+            color: var(--text-gray);
+        }
+        
+        .option-label:hover { 
+            background: #fff; 
+            border-color: var(--border-color);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+            color: var(--text-dark);
+        }
+        
+        input[type="radio"], input[type="checkbox"] {
+            margin-right: 15px;
+            width: 20px;
+            height: 20px;
+            accent-color: var(--primary-red);
+            cursor: pointer;
+        }
+
+        /* Açık Uçlu Soru */
+        textarea {
+            width: 100%;
+            height: 120px;
+            padding: 15px;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            resize: vertical;
+            font-size: 1rem;
+            background: var(--light-bg);
+            transition: border-color 0.3s, background 0.3s;
+        }
+        textarea:focus { 
+            outline: none; 
+            border-color: var(--primary-red); 
+            background: var(--white);
+        }
+
+        /* Sıralama Sorusu Select */
+        .rank-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            padding: 15px;
+            background: var(--light-bg);
+            border-radius: 10px;
+            font-weight: 500;
+        }
+        .rank-item select {
+            padding: 8px 15px;
+            border-radius: 8px;
+            border: 2px solid var(--border-color);
+            background: var(--white);
+            font-size: 1rem;
+            cursor: pointer;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        .rank-item select:focus {
+            border-color: var(--primary-red);
+        }
+
+        /* Kaydırıcı (Range) */
+        .range-container { 
+            text-align: center; 
+            padding: 10px 0;
+        }
+        input[type="range"] {
+            width: 100%;
+            margin: 20px 0;
+            accent-color: var(--primary-red);
+            height: 8px;
+            border-radius: 5px;
+            background: var(--border-color);
+            outline: none;
+        }
+        .range-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-gray);
+        }
+        .range-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-red);
+        }
+
+        /* GÖNDER BUTONU */
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, var(--primary-red), var(--dark-red));
+            color: var(--white);
+            border: none;
+            border-radius: 12px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 40px;
+            box-shadow: 0 10px 20px rgba(200, 16, 46, 0.3);
+        }
+        .submit-btn:hover { 
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(200, 16, 46, 0.4);
+        }
+        .submit-btn:disabled {
+            background: #cccccc;
+            box-shadow: none;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        /* Başarı Mesajı */
+        #successMessage {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            background: #d4edda;
+            color: #155724;
+            border-left: 5px solid #28a745;
+            border-radius: 8px;
+            margin-top: 30px;
+            font-weight: 500;
+            font-size: 1.1rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <img src="Adsız tasarım.png" alt="Vefa Poyraz Anadolu Lisesi Logosu"> 
+        <h1>Vefa Poyraz Anadolu Lisesi</h1>
+        <p class="subtitle">Yapay Zeka ve Eğitim Araştırması</p>
+        
+        <div class="info-box">
+            Bu anket okul projesi kapsamında hazırlanmış olup, cevaplarınız tamamen <strong>bilgi amaçlı</strong> kullanılacaktır ve <strong>anonimdir</strong> (Kimlik bilginiz istenmemektedir).
+        </div>
+
+        <a href="#anket" class="scroll-down">
+            Ankete Başla
+            <span>&#8595;</span>
+        </a>
+    </header>
+
+    <main class="survey-container" id="anket">
+        <form id="aiSurveyForm">
+            
+            <div class="question-card">
+                <div class="question-title">1. Günlük hayatında (ödev, araştırma, eğlence vb.) yapay zeka araçlarını (ChatGPT, Gemini vb.) ne sıklıkla kullanıyorsun?</div>
+                <label class="option-label"><input type="radio" name="q1" value="Hiç kullanmıyorum" required> Hiç kullanmıyorum</label>
+                <label class="option-label"><input type="radio" name="q1" value="Haftada birkaç kez"> Haftada birkaç kez</label>
+                <label class="option-label"><input type="radio" name="q1" value="Her gün en az bir kez"> Her gün en az bir kez</label>
+                <label class="option-label"><input type="radio" name="q1" value="Gün boyu sürekli"> Gün boyu sürekli</label>
+            </div>
+
+            <div class="question-card">
+                <div class="question-title">2. "Yapay zeka kullanmaya başladığımdan beri bir konu üzerinde derinlemesine düşünme süremin azaldığını hissediyorum."</div>
+                <label class="option-label"><input type="radio" name="q2" value="Kesinlikle Katılmıyorum" required> Kesinlikle Katılmıyorum</label>
+                <label class="option-label"><input type="radio" name="q2" value="Katılmıyorum"> Katılmıyorum</label>
+                <label class="option-label"><input type="radio" name="q2" value="Kararsızım"> Kararsızım</label>
+                <label class="option-label"><input type="radio" name="q2" value="Katılıyorum"> Katılıyorum</label>
+                <label class="option-label"><input type="radio" name="q2" value="Kesinlikle Katılıyorum"> Kesinlikle Katılıyorum</label>
+            </div>
+
+            <div class="question-card">
+                <div class="question-title">3. Zor bir matematik sorusu veya karmaşık bir ödevle karşılaştığında ilk tepkin ne oluyor?</div>
+                <label class="option-label"><input type="radio" name="q3" value="Tamamen kendi başıma çözmeye çalışırım" required> Tamamen kendi başıma çözmeye çalışırım.</label>
+                <label class="option-label"><input type="radio" name="q3" value="Bir süre uğraşır, yapamazsam yapay zekaya sorarım"> Bir süre uğraşır, yapamazsam yapay zekaya sorarım.</label>
+                <label class="option-label"><input type="radio" name="q3" value="Soruyu doğrudan yapay zekaya kopyalarım"> Soruyu doğrudan yapay zekaya kopyalarım.</label>
+                <label class="option-label"><input type="radio" name="q3" value="Arkadaşlarıma veya öğretmenime sorarım"> Arkadaşlarıma veya öğretmenime sorarım.</label>
+            </div>
+
+            <div class="question-card">
+                <div class="question-title">4. Yapay zekaya kolayca ulaşabildiğin için artık bilgileri hafızanda tutmaya daha az ihtiyaç duyduğunu düşünüyor musun?</div>
+                <label class="option-label"><input type="radio" name="q4" value="Evet" required> Evet</label>
+                <label class="option-label"><input type="radio" name="q4" value="Hayır"> Hayır</label>
+            </div>
+
+            <div class="question-card">
+                <div class="question-title">5. Yapay zekanın en çok hangi yeteneğini körelttiğini düşünüyorsun? (1: En çok, 4: En az)</div>
+                <div class="rank-item">
+                    <span>Yaratıcı yazma/içerik üretme</span>
+                    <select name="q5_yaratici" required>
+                        <option value="">Seç...</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option>
+                    </select>
+                </div>
+                <div class="rank-item">
+                    <span>Eleştirel düşünme ve analiz</span>
+                    <select name="q5_elestirel" required>
+                        <option value="">Seç...</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option>
+                    </select>
+                </div>
+                <div class="rank-item">
+                    <span>Kelime dağarcığı ve dil bilgisi</span>
+                    <select name="q5_kelime" required>
+                        <option value="">Seç...</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option>
+                    </select>
+                </div>
+                <div class="rank-item">
+                    <span>Odaklanma ve sabır</span>
+                    <select name="q5_odaklanma" required>
+                        <option value="">Seç...</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="question-card">
+                <div class="question-title">6. İnternet ve yapay zeka araçlarına erişimin bir hafta boyunca kesilse, hangisinde en çok zorlanırsın? (Birden fazla seçebilirsin)</div>
+                <label class="option-label"><input type="checkbox" name="q6" value="Ödev hazırlama"> Ödev hazırlama</label>
+                <label class="option-label"><input type="checkbox" name="q6" value="Günlük plan yapma"> Günlük plan yapma</label>
+                <label class="option-label"><input type="checkbox" name="q6" value="Yeni bir konu öğrenme"> Yeni bir konu öğrenme</label>
+                <label class="option-label"><input type="checkbox" name="q6" value="Karar verme"> Karar verme</label>
+            </div>
+
+            <div class="question-card">
+                <div class="question-title">7. Sence yapay zeka kullanımı insanları "zihinsel tembelliğe" ne derece itiyor?</div>
+                <div class="range-container">
+                    <div class="range-value" id="rangeOutput">5</div>
+                    <input type="range" name="q7" min="1" max="10" value="5" oninput="document.getElementById('rangeOutput').innerText = this.value">
+                    <div class="range-labels">
+                        <span>1 (Hiç itmiyor)</span>
+                        <span>10 (Tamamen)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-card">
+                <div class="question-title">8. Yapay zekanın verdiği bir cevabın doğruluğunu her zaman başka kaynaklardan teyit eder misin?</div>
+                <label class="option-label"><input type="radio" name="q8" value="Her zaman kontrol ederim." required> Her zaman kontrol ederim.</label>
+                <label class="option-label"><input type="radio" name="q8" value="Sadece şüpheli görünüyorsa bakarım."> Sadece şüpheli görünüyorsa bakarım.</label>
+                <label class="option-label"><input type="radio" name="q8" value="Genellikle yapay zekanın cevabına güvenirim."> Genellikle yapay zekanın cevabına güvenirim.</label>
+            </div>
+
+            <div class="question-card">
+                <div class="question-title">9. Kendi yazdığın bir metin ile yapay zekanın senin yerine yazdığı bir metin arasında yaratıcılık açısından nasıl bir fark görüyorsun?</div>
+                <label class="option-label"><input type="radio" name="q9" value="Benim yazdığım her zaman daha özgün." required> Benim yazdığım her zaman daha özgün ve duygu yüklü.</label>
+                <label class="option-label"><input type="radio" name="q9" value="Yapay zeka benden çok daha yaratıcı."> Yapay zeka benden çok daha yaratıcı sonuçlar veriyor.</label>
+                <label class="option-label"><input type="radio" name="q9" value="Arada pek bir fark göremiyorum."> Arada pek bir fark göremiyorum.</label>
+            </div>
+
+            <div class="question-card">
+                <div class="question-title">10. Sence yapay zekayı IQ'muzu düşürmeden, aksine zekamızı geliştirecek şekilde nasıl kullanabiliriz?</div>
+                <textarea name="q10" placeholder="Fikrini buraya yazabilirsin..." required></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submitBtn">Anketi Gönder</button>
+            <div id="successMessage">🎉 Anketiniz başarıyla gönderildi, katılımınız için teşekkür ederiz!</div>
+
+        </form>
+    </main>
+
+    <script>
+      // GOOGLE APPS SCRIPT WEB APP URL'NİZİ BURAYA YAPIŞTIRIN
+      // GOOGLE APPS SCRIPT WEB APP YENI URL'NIZI BURAYA YAPISTIRIN
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzqBWDNNBqi8SmSNlpxDVU_2DN2Z5mbosoN_kQDZp-fqWwXmEDnGdYhlCbi-KyRRyeu/exec';
+
+        const form = document.getElementById('aiSurveyForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const successMessage = document.getElementById('successMessage');
+
+        form.addEventListener('submit', e => {
+            e.preventDefault();
+            
+            submitBtn.disabled = true;
+            submitBtn.innerText = "Gönderiliyor... Lütfen bekleyin";
+
+            const formData = new FormData(form);
+            const q6Values = formData.getAll('q6').join(', ');
+            formData.set('q6', q6Values); 
+
+            // Güvenlik duvarını aşmak için mode: 'no-cors' kullanıyoruz
+            fetch(SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                body: formData
+            })
+            .then(response => {
+                // no-cors olduğu için başarılı sayıp ekranı temizliyoruz
+                successMessage.style.display = 'block';
+                form.reset();
+                document.getElementById('rangeOutput').innerText = "5"; 
+                submitBtn.style.display = 'none'; 
+            })
+            .catch(error => {
+                console.error('Gönderim Hatası:', error);
+                alert("Bağlantı sorunu oluştu, lütfen internetinizi kontrol edip tekrar deneyin.");
+                submitBtn.disabled = false;
+                submitBtn.innerText = "Anketi Gönder";
+            });
+        });
+
+        // Aşağı kaydırma efekti
+        document.querySelector('.scroll-down').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.querySelector(this.getAttribute('href')).scrollIntoView({
+                behavior: 'smooth'
+            });
+        });
+    </script>
+</body>
+</html>
